@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<!--
+  Actividad 2 · Diseño Web
+  Página de presentación personal de German Andres Tirado Ariza.
+
+  DECISIONES DE SEMÁNTICA (resumen, se amplían en el README.md):
+  - <header> agrupa la identidad del sitio y la navegación principal.
+  - <nav> contiene únicamente los enlaces de navegación, con aria-label
+    porque en un sitio real puede haber más de un bloque de navegación.
+  - <main> envuelve el contenido único de la página (solo debe existir
+    una vez por documento).
+  - <section> divide el contenido en bloques temáticos, cada uno con su
+    propio <h2> como título.
+  - <article> se usa para los proyectos porque cada uno es un contenido
+    independiente que tendría sentido si se distribuyera por separado
+    (por ejemplo, en un feed de proyectos).
+  - <aside> contiene información complementaria (habilidades) que no es
+    parte del flujo principal de lectura.
+  - <footer> agrupa datos de cierre: contacto y enlaces profesionales.
+-->
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>German Andres Tirado Ariza · Ingeniero de Software en formación</title>
+  <meta
+    name="description"
+    content="Página de presentación personal de German Andres Tirado Ariza, Ingeniero de Software en formación: proyectos, habilidades y contacto."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!--
+    ACCESIBILIDAD: enlace "saltar al contenido". Es el primer elemento
+    enfocable de la página; permite a quien navega con teclado o lector
+    de pantalla evitar repetir el menú en cada carga de página.
+    Está oculto visualmente y solo aparece al recibir foco (ver style.css).
+  -->
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <p class="logo">GT</p>
+
+      <!--
+        ACCESIBILIDAD: aria-label identifica esta navegación como la
+        "principal" para quienes usan lector de pantalla, y
+        aria-current="page" indica en qué sección visual está la persona.
+      -->
+      <nav aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="#inicio" aria-current="page">Inicio</a></li>
+          <li><a href="#sobre-mi">Sobre mí</a></li>
+          <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!--
+    ACCESIBILIDAD/SEMÁNTICA: id="contenido-principal" es el destino del
+    skip-link. Solo hay un <main> en todo el documento.
+  -->
+  <main id="contenido-principal">
+    <section id="inicio" class="hero" aria-labelledby="hero-titulo">
+      <div class="wrap">
+        <p class="eyebrow">Ingeniero de Software en formación</p>
+        <h1 id="hero-titulo">Hola, soy German Andres Tirado Ariza</h1>
+        <p class="hero-text">
+          Combino experiencia práctica en soporte técnico, desarrollo web y
+          gestión de proyectos con una formación sólida en programación
+          orientada a objetos con Python. Esta página reúne mi perfil,
+          mis proyectos y mis habilidades para compañeros, docentes y
+          posibles empleadores que quieran conocer mi trabajo.
+        </p>
+        <a class="btn" href="#proyectos">Ver mis proyectos</a>
+      </div>
+    </section>
+
+    <section id="sobre-mi" class="sobre-mi" aria-labelledby="sobre-mi-titulo">
+      <div class="wrap sobre-mi-grid">
+        <!--
+          ACCESIBILIDAD: alt describe el contenido de la imagen, no repite
+          "imagen de" (eso ya lo anuncia el lector de pantalla). Si la
+          imagen fuera puramente decorativa se usaría alt="" en su lugar.
+        -->
+        <img
+          class="avatar"
+          src="assets/avatar.svg"
+          alt="Ilustración de un avatar circular con las iniciales GT, rodeado de formas geométricas en tono menta y ámbar"
+          width="180"
+          height="180"
+        />
+        <div>
+          <h2 id="sobre-mi-titulo">Sobre mí</h2>
+          <p>
+            Soy Ingeniero de Software en formación con experiencia práctica
+            en soporte técnico, desarrollo web y gestión de proyectos.
+            Actualmente me desempeño como Entrenador en Arcos Dorados,
+            donde he fortalecido mis habilidades de liderazgo, trabajo en
+            equipo y formación de personas.
+          </p>
+          <p>
+            Me apasiona la programación orientada a objetos en Python, el
+            desarrollo de aplicaciones y la integración de equipos
+            multidisciplinarios. Cuento con certificaciones en programación
+            y una base sólida en sistemas gracias a mi formación en el SENA
+            y en la Universidad Manuela Beltrán.
+          </p>
+          <p>
+            Mi objetivo es seguir creciendo en el área de ingeniería de
+            software y análisis de datos, aportando soluciones innovadoras
+            y eficientes que generen un impacto positivo en las
+            organizaciones.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap proyectos-layout">
+      <section id="proyectos" class="proyectos" aria-labelledby="proyectos-titulo">
+        <h2 id="proyectos-titulo">Proyectos</h2>
+        <p class="section-intro">Algunos trabajos que he desarrollado durante mi formación.</p>
+
+        <!--
+          SEMÁNTICA: cada proyecto es un <article> porque tiene sentido
+          por sí solo, con su propio título (h3) y descripción.
+        -->
+        <article class="card">
+          <h3>Análisis de lluvia mensual con arreglos en Java</h3>
+          <p>
+            Programa en Java que utiliza arreglos para registrar y analizar
+            el registro de lluvia mensual de Bogotá, desarrollado para el
+            módulo de Estructuras de Datos. Incluye un trabajo de
+            investigación en normas APA sobre tipos y estructuras de datos.
+          </p>
+          <p class="tags">Java · Estructuras de datos · Documentación técnica</p>
+        </article>
+
+        <article class="card">
+          <h3>Juego de plataformas 2D inspirado en Mario Bros</h3>
+          <p>
+            Videojuego de plataformas desarrollado como ejercicio de
+            práctica: movimiento del personaje, detección de colisiones y
+            niveles básicos, construido sobre la mecánica clásica de los
+            juegos de plataformas tipo Mario Bros.
+          </p>
+          <p class="tags">JavaScript · HTML5 Canvas · Lógica de programación</p>
+        </article>
+      </section>
+
+      <!--
+        SEMÁNTICA: <aside> porque las habilidades son información
+        relacionada pero complementaria al contenido principal (los
+        proyectos), no parte de la narrativa central de la página.
+      -->
+      <aside class="habilidades" aria-labelledby="habilidades-titulo">
+        <h2 id="habilidades-titulo">Habilidades técnicas</h2>
+        <ul>
+          <li>Python (POO)</li>
+          <li>Java</li>
+          <li>HTML5 y CSS3</li>
+          <li>JavaScript (básico)</li>
+          <li>Git y control de versiones</li>
+          <li>Fundamentos de bases de datos</li>
+        </ul>
+      </aside>
+    </div>
+
+    <section id="contacto" class="contacto" aria-labelledby="contacto-titulo">
+      <div class="wrap">
+        <h2 id="contacto-titulo">Contacto</h2>
+        <p class="section-intro">
+          Completa el formulario o escríbeme directamente a mi correo.
+        </p>
+
+        <!--
+          ACCESIBILIDAD: cada <input> tiene un <label> asociado mediante
+          for/id (no solo un placeholder, que desaparece al escribir y no
+          todos los lectores de pantalla lo anuncian igual). aria-required
+          refuerza para tecnología de asistencia que el campo es
+          obligatorio, además del atributo required nativo.
+        -->
+        <form class="contact-form" action="#" method="post">
+          <div class="field">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" name="nombre" required aria-required="true" />
+          </div>
+
+          <div class="field">
+            <label for="email">Correo electrónico</label>
+            <input type="email" id="email" name="email" required aria-required="true" />
+          </div>
+
+          <div class="field">
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" name="mensaje" rows="4" required aria-required="true"></textarea>
+          </div>
+
+          <button type="submit" class="btn">Enviar mensaje</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p>&copy; 2026 German Andres Tirado Ariza. Todos los derechos reservados.</p>
+      <!--
+        ACCESIBILIDAD: aria-label describe el destino de cada enlace de
+        texto ambiguo ("LinkedIn") para quien usa lector de pantalla y no
+        ve el contexto visual del footer.
+      -->
+      <ul class="social-list">
+        <li><a href="mailto:german21andres@gmail.com">german21andres@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/german-andres-tirado-ariza-b447b02a7" aria-label="Mi perfil de LinkedIn">LinkedIn</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

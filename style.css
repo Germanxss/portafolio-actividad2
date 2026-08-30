@@ -1,0 +1,339 @@
+/* ===========================================================
+   Actividad 2 · Diseño Web — hoja de estilos
+   Paleta pensada para contraste alto sobre fondo oscuro:
+     --bg        #0F1E24  fondo general
+     --surface   #16303A  tarjetas / formulario
+     --text      #EAF3F1  texto principal (contraste ~13.5:1 sobre --bg)
+     --text-muted #AFC6C2 texto secundario (contraste ~7.4:1 sobre --bg)
+     --accent    #5FD0C0  menta — enlaces, títulos de sección
+     --accent-2  #F2B134  ámbar — botones y llamadas a la acción
+   Todas las combinaciones texto/fondo se mantuvieron por encima del
+   mínimo AA (4.5:1) para cumplir el criterio de contraste.
+   =========================================================== */
+
+:root {
+  --bg: #0f1e24;
+  --surface: #16303a;
+  --text: #eaf3f1;
+  --text-muted: #afc6c2;
+  --accent: #5fd0c0;
+  --accent-2: #f2b134;
+  --border: rgba(234, 243, 241, 0.14);
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Source Sans 3", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  line-height: 1.15;
+  margin: 0 0 0.5em;
+}
+
+p {
+  margin: 0 0 1em;
+  max-width: 60ch;
+}
+
+a {
+  color: var(--accent);
+}
+
+.wrap {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ---------- Accesibilidad: enlace "saltar al contenido" ----------
+   Oculto fuera de la pantalla hasta que recibe foco por teclado
+   (Tab). No usa display:none porque eso lo saca del árbol de
+   accesibilidad y no sería anunciable. */
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: auto;
+  background: var(--accent-2);
+  color: #101820;
+  padding: 0.75rem 1.25rem;
+  font-weight: 600;
+  border-radius: 0 0 6px 0;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  left: 0;
+  top: 0;
+}
+
+/* ---------- Foco visible para navegación por teclado ---------- */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--accent-2);
+  outline-offset: 2px;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 10;
+}
+
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin: 0;
+  letter-spacing: 0.02em;
+}
+
+.nav-list {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+}
+
+.nav-list a {
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 600;
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
+}
+
+.nav-list a:hover,
+.nav-list a[aria-current="page"] {
+  border-bottom-color: var(--accent);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  padding: 4.5rem 0 3.5rem;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  max-width: 16ch;
+}
+
+.hero-text {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--accent-2);
+  color: #101820;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-family: var(--font-body);
+}
+
+.btn:hover {
+  filter: brightness(1.08);
+}
+
+/* ---------- Sobre mí ---------- */
+.sobre-mi {
+  padding: 3rem 0;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.sobre-mi-grid {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.avatar {
+  border-radius: 50%;
+  border: 3px solid var(--accent);
+}
+
+/* ---------- Proyectos + habilidades ---------- */
+.proyectos-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 3rem;
+  padding: 3.5rem 1.5rem;
+  align-items: start;
+}
+
+.section-intro {
+  color: var(--text-muted);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.card h3 {
+  font-size: 1.15rem;
+}
+
+.card a {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.card a:hover {
+  text-decoration: underline;
+}
+
+.tags {
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.habilidades ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.habilidades li {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+/* ---------- Contacto ---------- */
+.contacto {
+  padding: 3.5rem 0 4.5rem;
+}
+
+.contact-form {
+  max-width: 480px;
+  margin-top: 1.5rem;
+}
+
+.field {
+  margin-bottom: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.field label {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.field input,
+.field textarea {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  padding: 0.65rem 0.75rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 1.75rem 0;
+}
+
+.footer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer-row p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.social-list {
+  list-style: none;
+  display: flex;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+}
+
+.social-list a {
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 700px) {
+  .sobre-mi-grid {
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
+
+  .proyectos-layout {
+    grid-template-columns: 1fr;
+    padding: 2.5rem 1.5rem;
+  }
+}
+
+/* ---------- Respeta la preferencia de menos movimiento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
