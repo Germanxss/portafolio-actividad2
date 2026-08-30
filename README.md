@@ -26,8 +26,7 @@ README.md           este archivo
 Abre `index.html` en cualquier navegador. No requiere instalación ni
 servidor.
 
-Sitio publicado: *(agregar aquí el enlace de GitHub Pages una vez
-publicado)*
+
 
 ## Cómo se aplicó la semántica HTML5
 
